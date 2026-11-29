@@ -43,7 +43,7 @@ def build_graph(results: list[ExtractionResult]) -> nx.DiGraph:
     conflicts = 0
     handled: set[tuple[str, str]] = set()
     for subject, obj, attrs in list(graph.edges(data=True)):
-        if attrs["type"] != "REPLACED_BY" or (subject, obj) in handled:
+        if attrs["type"] != "REPLACED_BY" or subject == obj or (subject, obj) in handled:
             continue
         reverse = graph.get_edge_data(obj, subject)
         if reverse is None or reverse["type"] != "REPLACED_BY":
