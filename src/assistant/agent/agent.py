@@ -26,13 +26,13 @@ def _quantity_was_requested(question: str, qty: object) -> bool:
     count = str(qty)
     # Запись числа рядом с единицей или словом заказа, а не внутри артикула.
     number = rf"(?<![\w-]){re.escape(count)}(?!\w)"
-    if re.search(rf"{number}\s*(?:шт\.?|штук|штуки|штука|единиц|детал[ьи])\b", question, re.IGNORECASE):
+    if re.search(rf"{number}\s*(?:штука|штуки|штук|шт|единиц|детал[ьи])\.?(?!\w)", question, re.IGNORECASE):
         return True
     command = r"(?:количество|закажи|заказать|оформи заказ|нужно|возьми)"
     if re.search(rf"{command}\D{{0,30}}{number}", question, re.IGNORECASE):
         return True
     words = {1: ("одну", "один", "одна"), 2: ("две", "два"), 3: ("три",), 4: ("четыре",), 5: ("пять",)}
-    if any(re.search(rf"\b{word}\s+(?:шт\.?|штук|штуки|штука|детал[ьи])\b", question, re.IGNORECASE)
+    if any(re.search(rf"\b{word}\s+(?:штука|штуки|штук|шт|детал[ьи])\.?(?!\w)", question, re.IGNORECASE)
            for word in words.get(qty, ())):
         return True
     return False
