@@ -64,6 +64,8 @@ jobs:
         run: |
           set -euo pipefail
           cp .env.example .env
+          # Makefile includes .env and overrides exported step variables.
+          sed -i 's|host.docker.internal:11434|127.0.0.1:11434|' .env
           mkdir -p artifacts
           make ask MODE=agent RUN="uv run" 2>&1 | tee artifacts/agent_ask.log
           make eval MODE=agent RUN="uv run" 2>&1 | tee artifacts/agent_eval.log
